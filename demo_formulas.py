@@ -1,9 +1,12 @@
 """Ví dụ tính tay có kiểm chứng bằng các hàm thật: python demo_formulas.py."""
 import numpy as np
+import sys
 from isodata import assign, update_centers, cluster_stats, split_clusters, merge_clusters
 
 
 def main():
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
     X = np.array([[0.], [2.], [8.], [10.]])
     labels = np.zeros(4, dtype=int)
     centers, _ = update_centers(X, labels, np.array([[0.]]))

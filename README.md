@@ -4,11 +4,25 @@ BTL môn Xử lý ảnh và Thị giác máy tính. Cài đặt NumPy, phân c�
 
 ## Demo web — ISODATA Studio
 
+**24/11 — theo dõi và kiểm chứng:** mô phỏng có ID tâm xuyên suốt, quan hệ tách/gộp, vùng pixel của nhánh đang chọn và biểu đồ số tâm/SSE theo bước. Phần thí nghiệm hỗ trợ 3/5/10 seed, hai chế độ so sánh số tâm, bốn ảnh kiểm chứng, ARI nhãn chuẩn và xuất CSV. Đã tạo [80 dòng thử nghiệm](results/upgrade_20261124/trials.csv) và [bảng tổng hợp](results/upgrade_20261124/summary.csv). Xem [hướng dẫn và kịch bản báo cáo](docs/DEMO_WEB.md).
+
+**Đầu vào rõ hơn:** mặc định xử lý thật ở cạnh 640 px (tùy chọn đến 800), bản xem ảnh nguồn tối đa 1200 px. Các bài mô phỏng giữ 200 px để chạy nhanh. Bảng **Kết luận theo tiêu chí** đưa ra lựa chọn có điều kiện và nêu rõ điểm chưa đủ bằng chứng. [Số liệu mới với cạnh tối đa 640](results/comparison_20261123_640/RESULTS.md).
+
+**23/11 — ảnh và trình diễn:** có nút mở bài tách/gộp, lựa chọn xem rõ pixel, bản lớn 600–1600 px gán theo tâm đã học và bản làm nét riêng cho trình bày. Ảnh hậu xử lý không thay đổi chỉ số phân cụm. Xem [cách dùng và giới hạn](docs/DEMO_WEB.md).
+
+**Theo góp ý giảng viên (21/11):** cài đặt gán cụm và cập nhật tâm; mô phỏng từng bước cơ chế loại/tách/gộp; dùng histogram để phân tích phân bố pixel trong các cụm; so sánh ISODATA với K-means trên cùng tập ảnh.
+
+Chọn **Mô phỏng từng bước** để khởi tạo và bấm tiến/lùi từng thao tác thật. Chọn **Histogram & tập ảnh** để xem phân bố kênh màu, vùng pixel của cụm, hoặc chạy hai thuật toán trên cùng bộ ảnh và xuất CSV. Hướng dẫn cụ thể ở [DEMO_WEB.md](docs/DEMO_WEB.md).
+
+Giao diện có giải thích từng tham số, từ điển chỉ số và kết luận theo ba tiêu chí riêng: SSE/pixel, MAE RGB so ảnh gốc, thời gian. Xem [5 cặp thực nghiệm ISODATA–K-means](results/comparison_20261121/RESULTS.md); tái tạo bằng `venv/Scripts/python.exe build_comparison_evidence.py`. Một seed chưa đủ kết luận độ ổn định hoặc ưu thế tổng quát.
+
 ```powershell
 .\venv\Scripts\python.exe -m streamlit run streamlit_app.py --server.address=127.0.0.1 --server.port=8501
 ```
 
-Mở **http://127.0.0.1:8501** để tải ảnh, chỉnh tham số, xem ảnh trước/sau, so sánh K-means, xem quá trình và tải PNG/JSON. Có sẵn 5 ảnh mẫu. Xem [hướng dẫn demo web](docs/DEMO_WEB.md) về thao tác, cấu hình và kịch bản trình bày.
+Mở **http://127.0.0.1:8501** để tải ảnh, chỉnh tham số, xem ảnh trước/sau, so sánh K-means, xem quá trình và tải PNG/JSON. Có sẵn 10 ảnh mẫu, hiển thị biên cụm và khảo sát 4 cấu hình cạnh nhau với ZIP kết quả. Xem [hướng dẫn demo web](docs/DEMO_WEB.md).
+
+**Chuẩn bị báo cáo ngày 20/11/2026:** [PDF 15 trang](output/pdf/BAO_CAO_ISODATA_20261120.pdf) · [bản Markdown](docs/BAO_CAO_VAN_DAP_DEMO_20261120.md) · [32 lần chạy kiểm chứng](results/report_20261120/RESULTS.md) · [nguồn ảnh mới](images/demo/SOURCES.md). Tài liệu có giải thích công thức, ảnh hưởng tham số, nguyên nhân đổi K mà ảnh vẫn giống, 22 câu vấn đáp, kịch bản demo và phân công nhóm.
 
 ## Chạy trên Windows PowerShell
 

@@ -1,0 +1,112 @@
+[
+  {
+    "image": "images/phongcanh.jpg",
+    "size": 200,
+    "params": {
+      "space": "lab",
+      "use_xy": false,
+      "xy_weight": 0.25,
+      "K": 5,
+      "init_k": 10,
+      "theta_N": 60,
+      "theta_S": 25.0,
+      "theta_c": 30.0,
+      "L": 2,
+      "max_iter": 50,
+      "seed": 0,
+      "compare": true
+    },
+    "kmeans_K": 7,
+    "kmeans_n_init": 1,
+    "isodata_tol": 0.1,
+    "kmeans_tol": 0.0001
+  },
+  {
+    "image": "images/demo/coffee.png",
+    "size": 200,
+    "params": {
+      "space": "lab",
+      "use_xy": false,
+      "xy_weight": 0.25,
+      "K": 5,
+      "init_k": 10,
+      "theta_N": 53,
+      "theta_S": 25.0,
+      "theta_c": 30.0,
+      "L": 2,
+      "max_iter": 50,
+      "seed": 0,
+      "compare": true
+    },
+    "kmeans_K": 7,
+    "kmeans_n_init": 1,
+    "isodata_tol": 0.1,
+    "kmeans_tol": 0.0001
+  },
+  {
+    "image": "images/demo/chelsea.png",
+    "size": 200,
+    "params": {
+      "space": "lab",
+      "use_xy": false,
+      "xy_weight": 0.25,
+      "K": 5,
+      "init_k": 10,
+      "theta_N": 53,
+      "theta_S": 25.0,
+      "theta_c": 30.0,
+      "L": 2,
+      "max_iter": 50,
+      "seed": 0,
+      "compare": true
+    },
+    "kmeans_K": 4,
+    "kmeans_n_init": 1,
+    "isodata_tol": 0.1,
+    "kmeans_tol": 0.0001
+  },
+  {
+    "image": "images/demo/coins.png",
+    "size": 200,
+    "params": {
+      "space": "gray",
+      "use_xy": false,
+      "xy_weight": 0.25,
+      "K": 5,
+      "init_k": 10,
+      "theta_N": 63,
+      "theta_S": 25.0,
+      "theta_c": 30.0,
+      "L": 2,
+      "max_iter": 50,
+      "seed": 0,
+      "compare": true
+    },
+    "kmeans_K": 5,
+    "kmeans_n_init": 1,
+    "isodata_tol": 0.1,
+    "kmeans_tol": 0.0001
+  },
+  {
+    "image": "images/demo/four_regions.png",
+    "size": 200,
+    "params": {
+      "space": "rgb",
+      "use_xy": false,
+      "xy_weight": 0.25,
+      "K": 5,
+      "init_k": 10,
+      "theta_N": 80,
+      "theta_S": 25.0,
+      "theta_c": 30.0,
+      "L": 2,
+      "max_iter": 50,
+      "seed": 0,
+      "compare": true
+    },
+    "kmeans_K": 4,
+    "kmeans_n_init": 1,
+    "isodata_tol": 0.1,
+    "kmeans_tol": 0.0001
+  }
+]

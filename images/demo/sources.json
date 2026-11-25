@@ -1,0 +1,57 @@
+[
+  {
+    "file": "coffee.png",
+    "title": "Cốc cà phê",
+    "author": "Rachel Michetti / Pikolo Espresso Bar",
+    "license": "CC0",
+    "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/coffee.png",
+    "documentation": "https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.coffee",
+    "sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+    "purpose": "Màu nâu, trắng, đỏ; dùng khảo sát ngưỡng gộp và K khởi tạo.",
+    "accessed": "2026-11-19"
+  },
+  {
+    "file": "chelsea.png",
+    "title": "Mèo Chelsea",
+    "author": "Stefan van der Walt",
+    "license": "CC0",
+    "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/chelsea.png",
+    "documentation": "https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea",
+    "sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+    "purpose": "Kết cấu lông và màu gần nhau; cho thấy giới hạn của phân cụm màu.",
+    "accessed": "2026-11-19"
+  },
+  {
+    "file": "coins.png",
+    "title": "Đồng xu",
+    "author": "Brooklyn Museum Collection qua scikit-image",
+    "license": "No known copyright restrictions (theo scikit-image)",
+    "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/coins.png",
+    "documentation": "https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.coins",
+    "sha256": "f8d773fc9cfa6f4d8e5942dc34d0a0788fcaed2a4fefbbed0aef5398d7ef4cba",
+    "purpose": "Ảnh xám có nền và đồng xu cùng mức sáng; không coi mỗi cụm là một đồng xu.",
+    "accessed": "2026-11-19"
+  },
+  {
+    "file": "four_regions.png",
+    "title": "Bốn vùng màu có nhiễu",
+    "author": "Tạo bằng mã NumPy của dự án",
+    "license": "Dữ liệu tổng hợp của dự án",
+    "url": "",
+    "documentation": "prepare_demo_images.py",
+    "sha256": "4a841091647b5a49f808800da7d0ecbb9d678799785a7854839fb87ac036e695",
+    "purpose": "Dữ liệu tổng hợp có bốn vùng đã biết; minh họa số cụm cuối ổn định.",
+    "accessed": "2026-11-19"
+  },
+  {
+    "file": "gray_regions.png",
+    "title": "Sáu dải xám và ô sáng nhỏ",
+    "author": "Tạo bằng mã NumPy của dự án",
+    "license": "Dữ liệu tổng hợp của dự án",
+    "url": "",
+    "documentation": "prepare_demo_images.py",
+    "sha256": "546d4a0e029725015327f88d4ecd366edd9d6b3b6b950196d84187c08ce84bf8",
+    "purpose": "Dữ liệu tổng hợp; minh họa mất chi tiết nhỏ khi tăng theta_N.",
+    "accessed": "2026-11-19"
+  }
+]

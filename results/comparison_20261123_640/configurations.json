@@ -1,0 +1,132 @@
+[
+  {
+    "image": "images/phongcanh.jpg",
+    "size": 640,
+    "actual_size": [
+      640,
+      480
+    ],
+    "params": {
+      "space": "lab",
+      "use_xy": false,
+      "xy_weight": 0.25,
+      "K": 5,
+      "init_k": 5,
+      "theta_N": 614,
+      "theta_S": 25.0,
+      "theta_c": 30.0,
+      "L": 2,
+      "max_iter": 50,
+      "seed": 0,
+      "compare": true
+    },
+    "kmeans_K": 5,
+    "kmeans_n_init": 1,
+    "isodata_tol": 0.1,
+    "kmeans_tol": 0.0001
+  },
+  {
+    "image": "images/demo/coffee.png",
+    "size": 640,
+    "actual_size": [
+      600,
+      400
+    ],
+    "params": {
+      "space": "lab",
+      "use_xy": false,
+      "xy_weight": 0.25,
+      "K": 5,
+      "init_k": 5,
+      "theta_N": 480,
+      "theta_S": 25.0,
+      "theta_c": 30.0,
+      "L": 2,
+      "max_iter": 50,
+      "seed": 0,
+      "compare": true
+    },
+    "kmeans_K": 5,
+    "kmeans_n_init": 1,
+    "isodata_tol": 0.1,
+    "kmeans_tol": 0.0001
+  },
+  {
+    "image": "images/demo/chelsea.png",
+    "size": 640,
+    "actual_size": [
+      451,
+      300
+    ],
+    "params": {
+      "space": "lab",
+      "use_xy": false,
+      "xy_weight": 0.25,
+      "K": 5,
+      "init_k": 5,
+      "theta_N": 270,
+      "theta_S": 25.0,
+      "theta_c": 30.0,
+      "L": 2,
+      "max_iter": 50,
+      "seed": 0,
+      "compare": true
+    },
+    "kmeans_K": 4,
+    "kmeans_n_init": 1,
+    "isodata_tol": 0.1,
+    "kmeans_tol": 0.0001
+  },
+  {
+    "image": "images/demo/coins.png",
+    "size": 640,
+    "actual_size": [
+      384,
+      303
+    ],
+    "params": {
+      "space": "gray",
+      "use_xy": false,
+      "xy_weight": 0.25,
+      "K": 5,
+      "init_k": 5,
+      "theta_N": 232,
+      "theta_S": 25.0,
+      "theta_c": 30.0,
+      "L": 2,
+      "max_iter": 50,
+      "seed": 0,
+      "compare": true
+    },
+    "kmeans_K": 5,
+    "kmeans_n_init": 1,
+    "isodata_tol": 0.1,
+    "kmeans_tol": 0.0001
+  },
+  {
+    "image": "images/demo/four_regions.png",
+    "size": 640,
+    "actual_size": [
+      240,
+      240
+    ],
+    "params": {
+      "space": "rgb",
+      "use_xy": false,
+      "xy_weight": 0.25,
+      "K": 5,
+      "init_k": 5,
+      "theta_N": 115,
+      "theta_S": 25.0,
+      "theta_c": 30.0,
+      "L": 2,
+      "max_iter": 50,
+      "seed": 0,
+      "compare": true
+    },
+    "kmeans_K": 4,
+    "kmeans_n_init": 1,
+    "isodata_tol": 0.1,
+    "kmeans_tol": 0.0001
+  }
+]

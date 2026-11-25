@@ -29,6 +29,7 @@ Sơ đồ biến thể đang cài đặt (nguồn đối chiếu và khác biệ
        chuyển, hoặc đủ max_iter vòng.
 """
 import numpy as np
+from typing import Any
 from kmeans import pairwise_sq_dist, init_centers
 
 
@@ -97,7 +98,7 @@ def cluster_stats(X, labels, centers):
 # --------------------------------------------------------------------------
 # Tách và gộp
 # --------------------------------------------------------------------------
-def split_clusters(centers, counts, sigma, d_j, d_avg, K, theta_N, theta_S, split_k=0.5):
+def split_clusters(centers, counts, sigma, d_j, d_avg, K, theta_N, theta_S, split_k=0.5, audit=None):
     """Tách cụm j thành 2 tâm (mu ± gamma) dọc theo chiều có độ lệch chuẩn lớn nhất, nếu:
         (a) sigma_max > theta_S, VÀ
         (b) [d_j > d_avg VÀ n_j > 2(theta_N+1)]  HOẶC  Nc <= K/2
@@ -111,6 +112,10 @@ def split_clusters(centers, counts, sigma, d_j, d_avg, K, theta_N, theta_S, spli
         s_max = sigma[j, dim]
         cond_a = s_max > theta_S
         cond_b = (d_j[j] > d_avg and counts[j] > 2 * (theta_N + 1)) or (nc <= K / 2)
+        if audit is not None:
+            audit.append(dict(cluster=j, count=int(counts[j]), axis=int(dim), sigma_max=float(s_max),
+                              theta_S=float(theta_S), D_j=float(d_j[j]), D_avg=float(d_avg),
+                              condition_b=bool(cond_b), accepted=bool(cond_a and cond_b and counts[j] >= 2)))
         if cond_a and cond_b and counts[j] >= 2:
             gamma = split_k * s_max
             c1, c2 = centers[j].copy(), centers[j].copy()
@@ -123,7 +128,7 @@ def split_clusters(centers, counts, sigma, d_j, d_avg, K, theta_N, theta_S, spli
     return np.array(out), n_split
 
 
-def merge_clusters(centers, counts, theta_c, L):
+def merge_clusters(centers, counts, theta_c, L, audit=None):
     """Gộp tối đa L cặp tâm có khoảng cách < theta_c, ưu tiên cặp gần nhất.
     Mỗi cụm chỉ được gộp tối đa 1 lần trong một vòng.
     Tâm mới = trung bình có trọng số theo số mẫu: (n_i*mu_i + n_j*mu_j)/(n_i+n_j).
@@ -145,6 +150,10 @@ def merge_clusters(centers, counts, theta_c, L):
         merged.append((counts[i] * centers[i] + counts[j] * centers[j]) / (counts[i] + counts[j]))
         used |= {i, j}
         n_merge += 1
+        if audit is not None:
+            audit.append(dict(cluster_a=int(i), cluster_b=int(j), distance=float(dist[idx]),
+                              theta_c=float(theta_c), count_a=int(counts[i]), count_b=int(counts[j]),
+                              new_center=merged[-1].tolist()))
     kept = [centers[j] for j in range(nc) if j not in used]
     return np.array(kept + merged), n_merge
 
@@ -152,10 +161,14 @@ def merge_clusters(centers, counts, theta_c, L):
 # --------------------------------------------------------------------------
 # Vòng lặp chính
 # --------------------------------------------------------------------------
-def isodata(X, K, theta_N, theta_S, theta_c, L=1, max_iter=30, init_k=None,
+def isodata_steps(X, K, theta_N, theta_S, theta_c, L=1, max_iter=30, init_k=None,
             split_k=0.5, tol=1e-3, init="kmeans++", seed=0,
-            store_labels=False, verbose=False):
-    """Chạy ISODATA. Trả về: labels (N,), centers (Kc,d), history (dict), n_iter.
+            store_labels=False, verbose=False, trace_enabled=True):
+    """Generator thực thi ISODATA, yield trạng thái sau từng thao tác.
+
+    Khi kết thúc, StopIteration.value chứa labels, centers, history, n_iter.
+    Dùng isodata() nếu cần API chạy hết và nhận bộ bốn kết quả ngay.
+    Trạng thái tách/gộp có labels=None vì chưa gán lại theo tâm mới.
 
     history gồm (mỗi phần tử ứng với một vòng lặp):
         n_clusters : số cụm tại vòng đó (sau khi loại, trước khi tách/gộp)
@@ -188,16 +201,25 @@ def isodata(X, K, theta_N, theta_S, theta_c, L=1, max_iter=30, init_k=None,
         raise ValueError("init phải là random hoặc kmeans++")
     rng = np.random.default_rng(seed)
     centers = init_centers(X, initial_count, init, rng)
-    hist = dict(n_clusters=[], sse=[], shift=[], events=[], centers=[], labels=[], converged=False)
+    hist: dict[str, Any] = dict(n_clusters=[], sse=[], shift=[], events=[], centers=[], labels=[], converged=False)
     quiet = 0   # số vòng liên tiếp "yên tĩnh" (không loại/tách/gộp, tâm không dịch)
+    def snapshot(stage, iteration, labels=None, **extra):
+        if not trace_enabled:
+            return None
+        return dict(stage=stage, iteration=iteration, centers=centers.copy(),
+                    labels=None if labels is None else labels.astype(np.int32, copy=True), **extra)
+    yield snapshot('Khởi tạo tâm', 0)
 
     for it in range(1, max_iter + 1):
         # 1-3: gán, loại cụm nhỏ, cập nhật tâm
         labels, _ = assign(X, centers)
+        yield snapshot('Gán cụm', it, labels)
         centers, labels, n_disc = discard_small(X, centers, labels, theta_N)
+        yield snapshot('Loại cụm nhỏ và gán lại', it, labels, removed=n_disc)
         new_centers, counts = update_centers(X, labels, centers)
         shift = np.linalg.norm(new_centers - centers, axis=1).max()
         centers = new_centers
+        yield snapshot('Cập nhật tâm', it, labels, shift=float(shift))
         nc = len(centers)
         sse = float(((X - centers[labels]) ** 2).sum())
 
@@ -213,19 +235,26 @@ def isodata(X, K, theta_N, theta_S, theta_c, L=1, max_iter=30, init_k=None,
         if n_disc:
             events.append(f"loại {n_disc}")
         n_split = n_merge = 0
+        audit = []
+        before = centers.copy()
         if it == max_iter:
             events.append("vòng cuối")
+            operation = 'Vòng cuối: bỏ qua tách/gộp'
         elif nc <= K / 2 or (it % 2 == 1 and nc < 2 * K):
             counts_f, sigma, d_j, d_avg = cluster_stats(X, labels, centers)
             centers, n_split = split_clusters(centers, counts_f, sigma, d_j, d_avg,
-                                              K, theta_N, theta_S, split_k)
+                                              K, theta_N, theta_S, split_k, audit=audit)
+            operation = 'Xét tách cụm'
             if n_split:
                 events.append(f"tách {n_split}")
         else:  # vòng chẵn hoặc nc >= 2K
-            centers, n_merge = merge_clusters(centers, counts, theta_c, L)
+            centers, n_merge = merge_clusters(centers, counts, theta_c, L, audit=audit)
+            operation = 'Xét gộp cụm'
             if n_merge:
                 events.append(f"gộp {n_merge}")
         hist["events"].append(", ".join(events) if events else "không đổi")
+        yield snapshot(operation, it, None, before_centers=before, audit=audit,
+                       split=n_split, merged=n_merge, events=hist['events'][-1])
 
         if verbose:
             print(f"Vòng {it:2d}: Nc={nc:2d} | SSE={sse:14,.1f} | shift={shift:8.4f} | {hist['events'][-1]}")
@@ -239,4 +268,15 @@ def isodata(X, K, theta_N, theta_S, theta_c, L=1, max_iter=30, init_k=None,
 
     labels, _ = assign(X, centers)
     hist["final_sse"] = float(((X - centers[labels]) ** 2).sum())
+    yield snapshot('Kết quả cuối', it, labels, converged=hist['converged'])
     return labels, centers, hist, it
+
+
+def isodata(*args, **kwargs):
+    """Chạy hết cùng bộ máy bước mà demo sử dụng; giữ API kết quả cũ."""
+    iterator = isodata_steps(*args, **kwargs, trace_enabled=False)
+    while True:
+        try:
+            next(iterator)
+        except StopIteration as completed:
+            return completed.value
