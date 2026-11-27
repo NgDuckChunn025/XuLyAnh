@@ -3,6 +3,13 @@ import hashlib
 import json
 from pathlib import Path
 import platform
+import sys
+from typing import Any
+
+# Allow IDE Run and direct execution as well as python -m scripts.build_demo_evidence.
+ROOT = Path(__file__).resolve().parents[1]
+if __package__ in (None, ''):
+    sys.path.insert(0, str(ROOT))
 
 import numpy as np
 import matplotlib
@@ -12,7 +19,6 @@ import matplotlib.pyplot as plt
 from demo.demo_backend import decode_image, png_bytes
 from demo.demo_study import study_image, study_rows, study_archive
 
-ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'results'/'report_20261120'
 CASES=[
     ('landscape_k', 'images/phongcanh.jpg','lab','K định hướng (giữ số tâm ban đầu)',{}),
@@ -26,9 +32,10 @@ CASES=[
 ]
 
 
-def main():
+def main(output_dir=None):
+    OUT = Path(output_dir) if output_dir is not None else ROOT/'results'/'report_20261120'
     OUT.mkdir(parents=True,exist_ok=True)
-    evidence=[]
+    evidence: list[dict[str, Any]] = []
     for slug,image_path,space,study,extra in CASES:
         data=(ROOT/image_path).read_bytes()
         rgb,_=decode_image(data,200)
