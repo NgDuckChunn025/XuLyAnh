@@ -9,10 +9,10 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-from demo_backend import decode_image, png_bytes
-from demo_study import study_image, study_rows, study_archive
+from demo.demo_backend import decode_image, png_bytes
+from demo.demo_study import study_image, study_rows, study_archive
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'results'/'report_20261120'
 CASES=[
     ('landscape_k', 'images/phongcanh.jpg','lab','K định hướng (giữ số tâm ban đầu)',{}),

@@ -7,9 +7,9 @@ from io import BytesIO
 import numpy as np
 import requests
 from PIL import Image
-from utils import make_synthetic_image
+from core.utils import make_synthetic_image
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT/'images'/'demo'
 SOURCES = [
     ('coffee.png', 'Cốc cà phê', 'Rachel Michetti / Pikolo Espresso Bar', 'CC0',

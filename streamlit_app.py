@@ -7,11 +7,11 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from demo_backend import decode_image, segment_image, png_bytes, boundary_overlay
-from demo_study import STUDIES, study_image, study_rows, study_archive
-from demo_learning import render_simulation, render_comparison
-from demo_explanations import parameter_guide
-from demo_display import display_image, detail_view, load_lesson
+from demo.demo_backend import decode_image, segment_image, png_bytes, boundary_overlay
+from demo.demo_study import STUDIES, study_image, study_rows, study_archive
+from demo.demo_learning import render_simulation, render_comparison
+from demo.demo_explanations import parameter_guide
+from demo.demo_display import display_image, detail_view, load_lesson
 
 st.set_page_config(page_title='ISODATA Studio · Phân cụm ảnh', page_icon=':material/grain:',
                    layout='wide', initial_sidebar_state='expanded')

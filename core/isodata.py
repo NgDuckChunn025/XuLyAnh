@@ -30,7 +30,7 @@ Sơ đồ biến thể đang cài đặt (nguồn đối chiếu và khác biệ
 """
 import numpy as np
 from typing import Any
-from kmeans import pairwise_sq_dist, init_centers
+from core.kmeans import pairwise_sq_dist, init_centers
 
 
 # --------------------------------------------------------------------------

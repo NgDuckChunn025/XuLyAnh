@@ -1,8 +1,8 @@
 import unittest
 import numpy as np
-from demo_trace import annotate
-from demo_experiments import make_case, run_trial, summarize
-from isodata import isodata_steps
+from demo.demo_trace import annotate
+from demo.demo_experiments import make_case, run_trial, summarize
+from core.isodata import isodata_steps
 
 
 class UpgradeTests(unittest.TestCase):

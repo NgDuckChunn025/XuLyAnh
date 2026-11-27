@@ -2,7 +2,7 @@ import unittest
 from io import BytesIO
 import numpy as np
 from PIL import Image
-from demo_backend import decode_image, png_bytes, segment_image
+from demo.demo_backend import decode_image, png_bytes, segment_image
 
 
 class DemoTests(unittest.TestCase):

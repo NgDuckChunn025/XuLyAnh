@@ -2,9 +2,9 @@
 run_isodata.py - Chạy ISODATA trên ảnh và so sánh với K-means.
 
 Ví dụ:
-    python run_isodata.py images/phongcanh.jpg
-    python run_isodata.py images/phongcanh.jpg -k 6 --init-k 12 --theta-s 25 --theta-c 30 --space lab
-    python run_isodata.py images/phongcanh.jpg --verbose
+    python -m scripts.run_isodata images/phongcanh.jpg
+    python -m scripts.run_isodata images/phongcanh.jpg -k 6 --init-k 12 --theta-s 25 --theta-c 30 --space lab
+    python -m scripts.run_isodata images/phongcanh.jpg --verbose
 
 Gợi ý tham số (ảnh 8-bit, mỗi kênh 0..255):
     theta_N : ~0.2% số pixel (mặc định tự tính)
@@ -20,9 +20,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from isodata import isodata
-from kmeans import kmeans
-from utils import (load_image, save_image, make_synthetic_image,
+from core.isodata import isodata
+from core.kmeans import kmeans
+from core.utils import (load_image, save_image, make_synthetic_image,
                    image_to_features, features_to_image)
 
 

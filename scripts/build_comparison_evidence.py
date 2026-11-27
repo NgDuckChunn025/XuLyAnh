@@ -2,10 +2,10 @@
 import json
 from pathlib import Path
 import pandas as pd
-from demo_backend import decode_image, segment_image
-from demo_learning import comparison_rows
+from demo.demo_backend import decode_image, segment_image
+from demo.demo_learning import comparison_rows
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CASES = [('phongcanh','images/phongcanh.jpg','lab'),
          ('coffee','images/demo/coffee.png','lab'),
          ('chelsea','images/demo/chelsea.png','lab'),

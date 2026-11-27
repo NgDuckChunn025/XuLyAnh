@@ -1,12 +1,12 @@
 import unittest
 import numpy as np
-from isodata import isodata, isodata_steps
-from demo_learning import histogram_table
+from core.isodata import isodata, isodata_steps
+from demo.demo_learning import histogram_table
 
 
 class LearningTests(unittest.TestCase):
     def test_center_mapping_tracks_structural_changes(self):
-        from demo_learning import center_mapping
+        from demo.demo_learning import center_mapping
         split = dict(split=1, audit=[dict(cluster=0,accepted=True),dict(cluster=1,accepted=False)])
         self.assertEqual([r['Tâm sau'] for r in center_mapping(split,None,1)], ['0, 1','2'])
         merge = dict(merged=1,before_centers=np.zeros((4,3)),audit=[dict(cluster_a=0,cluster_b=2)])
@@ -18,7 +18,7 @@ class LearningTests(unittest.TestCase):
         self.assertEqual([r['Tâm sau'] for r in rows],['—','—','0'])
 
     def test_verdict_has_no_unproven_global_winner(self):
-        from demo_evaluation import evaluation_rows, recommendation
+        from demo.demo_evaluation import evaluation_rows, recommendation
         rows=[dict(sse_per_pixel=10.,mae_rgb_original=4.,time_s=2.),
               dict(sse_per_pixel=12.,mae_rgb_original=3.,time_s=1.)]
         self.assertIn('ISODATA',recommendation(rows,'Giữ đặc trưng'))
@@ -26,7 +26,7 @@ class LearningTests(unittest.TestCase):
         self.assertIn('Chưa đủ',recommendation(rows,'Đúng đối tượng / ổn định'))
         self.assertEqual(len(evaluation_rows(rows)),7)
     def test_comparison_metrics_reference_original(self):
-        from demo_learning import comparison_rows
+        from demo.demo_learning import comparison_rows
         original=np.zeros((2,2,3),dtype=np.uint8)
         result=dict(original=original, output=original+10, labels=np.zeros(4,dtype=int), k=1,
                     occupied=1,iterations=2,sse=8.,elapsed=.1,converged=True,
@@ -67,7 +67,7 @@ class LearningTests(unittest.TestCase):
         np.testing.assert_allclose(first['centers'], frames[0]['centers'])
 
     def test_merge_audit_weighted_center(self):
-        from isodata import merge_clusters
+        from core.isodata import merge_clusters
         audit = []
         centers, count = merge_clusters(np.array([[50.],[100.]]), np.array([100,20]), 60, 1, audit)
         self.assertEqual(count, 1)

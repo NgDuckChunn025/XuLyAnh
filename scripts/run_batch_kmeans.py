@@ -6,8 +6,8 @@ run_batch_kmeans.py - Chạy K-means hàng loạt: nhiều ảnh x nhiều K x (
     summary.csv        : bảng SSE, Silhouette, thời gian, số vòng lặp cho mọi cấu hình
 
 Chạy:
-    python run_batch_kmeans.py                    # quét thư mục images/
-    python run_batch_kmeans.py --ks 3 5 8 12 --size 160
+    python -m scripts.run_batch_kmeans                    # quét thư mục images/
+    python -m scripts.run_batch_kmeans --ks 3 5 8 12 --size 160
 """
 import argparse
 import csv
@@ -20,8 +20,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.metrics import silhouette_score
 
-from kmeans import kmeans
-from utils import (load_image, make_synthetic_image,
+from core.kmeans import kmeans
+from core.utils import (load_image, make_synthetic_image,
                    image_to_features, features_to_image)
 
 SPACES = ["rgb", "lab"]

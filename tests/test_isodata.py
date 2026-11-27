@@ -1,7 +1,7 @@
-"""Kiểm thử hồi quy: python -m unittest test_isodata -v."""
+"""Kiểm thử hồi quy: python -m unittest tests.test_isodata -v."""
 import unittest
 import numpy as np
-from isodata import isodata
+from core.isodata import isodata
 
 
 class IsodataTests(unittest.TestCase):

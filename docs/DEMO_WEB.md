@@ -22,7 +22,7 @@ Thời gian chỉ đo lõi thuật toán, không tính vẽ ảnh và ARI; vẫn
 
 ### Bộ tình huống và kết quả đã chạy
 
-Đã chạy 4 ảnh × 2 chế độ × 5 seed × 2 phương pháp = **80 dòng kết quả** tại `results/upgrade_20261124/trials.csv`; bảng trung bình/ĐLC ở `summary.csv`. Tái tạo bằng `python build_upgrade_evidence.py`. Cấu hình RGB, không XY, K=4, init_k=4, θN=51, θS=25, θc=30, L=2, tối đa 30 vòng; ảnh 160×160. Đây là kiểm chứng trên ảnh tổng hợp, chưa phải kết luận cho mọi ảnh tự nhiên.
+Đã chạy 4 ảnh × 2 chế độ × 5 seed × 2 phương pháp = **80 dòng kết quả** tại `results/upgrade_20261124/trials.csv`; bảng trung bình/ĐLC ở `summary.csv`. Tái tạo bằng `python -m scripts.build_upgrade_evidence`. Cấu hình RGB, không XY, K=4, init_k=4, θN=51, θS=25, θc=30, L=2, tối đa 30 vòng; ảnh 160×160. Đây là kiểm chứng trên ảnh tổng hợp, chưa phải kết luận cho mọi ảnh tự nhiên.
 
 | Tình huống | Quan sát ở chế độ cùng số tâm ban đầu | Cách giải thích |
 |---|---|---|
@@ -147,9 +147,9 @@ Nội dung triển khai: **Cài đặt các bước gán cụm và cập nhật 
 
 ### Liên kết với mã nguồn
 
-- `isodata.py`: `isodata_steps()` thực thi từng thao tác và yield trạng thái; `isodata()` chạy hết cùng bộ máy, giữ đầu ra cho CLI/demo nhanh.
-- `demo_learning.py`: điều khiển tiến/lùi, giải thích phép tính, histogram và so sánh tập ảnh.
-- `test_demo_learning.py`: kiểm tra gán gần nhất, tâm trung bình, công thức tách/gộp, khớp kết quả chạy nhanh và bảo toàn số pixel histogram.
+- `core/isodata.py`: `isodata_steps()` thực thi từng thao tác và yield trạng thái; `isodata()` chạy hết cùng bộ máy, giữ đầu ra cho CLI/demo nhanh.
+- `demo/demo_learning.py`: điều khiển tiến/lùi, giải thích phép tính, histogram và so sánh tập ảnh.
+- `tests/test_demo_learning.py`: kiểm tra gán gần nhất, tâm trung bình, công thức tách/gộp, khớp kết quả chạy nhanh và bảo toàn số pixel histogram.
 
 ## Mở ứng dụng
 
@@ -200,11 +200,11 @@ Mở **http://127.0.0.1:8501**. Giữ terminal đang chạy; Ctrl+C để dừng
 - 2 AppTest: đổi K/ảnh và ẩn kết quả cũ; chạy khảo sát 4 cấu hình; upload ảnh bằng dữ liệu file rồi phân cụm.
 - Lần nâng cấp 19/11: Agent API chạy server thật kiểm tra biên cụm, ảnh cà phê, khảo sát ngưỡng gộp; tải và giải mã thành công PNG, JSON và ZIP đủ bốn ảnh.
 - Agent API trên server thật: trang kết quả, K-means, hai biểu đồ, công thức, đổi tham số, nút chạy, trạng thái chờ upload; đã tải và đọc được PNG/JSON.
-- `ty check` cho `streamlit_app.py` và `demo_backend.py`.
+- `ty check` cho `streamlit_app.py` và `demo/demo_backend.py`.
 - Chưa kiểm tra trực quan ở trình duyệt hoặc chọn file qua hộp thoại hệ điều hành vì kết nối browser automation của phiên làm việc không khả dụng. Phần giải mã file upload và nút uploader đã được kiểm tra riêng, nhưng cần bạn thử kéo thả một ảnh trên trình duyệt của máy trước buổi báo cáo.
 
 ## Tài liệu và số liệu ngày 20/11/2026
 
 Đọc [hướng dẫn vấn đáp và demo đầy đủ](BAO_CAO_VAN_DAP_DEMO_20261120.md) hoặc [PDF 15 trang](../output/pdf/BAO_CAO_ISODATA_20261120.pdf). Ưu tiên demo A (K) và B (ngưỡng gộp), phần còn lại để trả lời khi được hỏi. Ảnh có sẵn, không phải tải lại trên lớp.
 
-Để tái tạo 32 lần chạy: `venv/Scripts/python.exe build_demo_evidence.py`. Kết quả ghi vào `results/report_20261120/`, ghi đè bộ bằng chứng cùng tên. Muốn tạo lại PDF, cài `reportlab` và `pymupdf`, rồi chạy `venv/Scripts/python.exe build_report_pdf.py`; script sử dụng phông Arial tại `C:/Windows/Fonts/`. Không cần các thư viện tạo PDF để chạy web.
+Để tái tạo 32 lần chạy: `venv/Scripts/python.exe -m scripts.build_demo_evidence`. Kết quả ghi vào `results/report_20261120/`, ghi đè bộ bằng chứng cùng tên. Muốn tạo lại PDF, cài `reportlab` và `pymupdf`, rồi chạy `venv/Scripts/python.exe -m scripts.build_report_pdf`; script sử dụng phông Arial tại `C:/Windows/Fonts/`. Không cần các thư viện tạo PDF để chạy web.

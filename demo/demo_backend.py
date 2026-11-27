@@ -6,9 +6,9 @@ import warnings
 import numpy as np
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from isodata import isodata
-from kmeans import kmeans
-from utils import image_to_features, features_to_image
+from core.isodata import isodata
+from core.kmeans import kmeans
+from core.utils import image_to_features, features_to_image
 
 MAX_UPLOAD_BYTES = 12 * 1024 * 1024
 MAX_PIXELS = 20_000_000

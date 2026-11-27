@@ -1,11 +1,14 @@
 """Kiểm tra trạng thái UI bằng Streamlit AppTest, không mở trình duyệt."""
 import unittest
+from pathlib import Path
 from streamlit.testing.v1 import AppTest
+
+APP = str(Path(__file__).resolve().parents[1] / 'streamlit_app.py')
 
 
 class WebAppTests(unittest.TestCase):
     def test_lesson_and_hd_display(self):
-        app = AppTest.from_file('streamlit_app.py', default_timeout=60).run()
+        app = AppTest.from_file(APP, default_timeout=60).run()
         original_sse = app.session_state['result']['sse']
         self.assertEqual(app.select_slider(key='size').value,640)
         self.assertEqual(max(app.session_state['result']['original'].shape[:2]),640)
@@ -29,7 +32,7 @@ class WebAppTests(unittest.TestCase):
         self.assertEqual(app.session_state['sim_frames'][-1]['split'],1)
 
     def test_step_simulator_and_histograms(self):
-        app = AppTest.from_file('streamlit_app.py', default_timeout=40).run()
+        app = AppTest.from_file(APP, default_timeout=40).run()
         app.segmented_control(key='learning_mode').set_value('Mô phỏng từng bước').run()
         app.button(key='sim_reset').click().run()
         self.assertEqual(app.session_state['sim_frames'][0]['stage'], 'Khởi tạo tâm')
@@ -52,7 +55,7 @@ class WebAppTests(unittest.TestCase):
 
     def test_study_and_uploaded_image(self):
         from pathlib import Path
-        app = AppTest.from_file('streamlit_app.py', default_timeout=40).run()
+        app = AppTest.from_file(APP, default_timeout=40).run()
         app.toggle(key='linked_init').set_value(False).run()
         app.number_input(key='init_k').set_value(10).run()
         app.button(key='run').click().run()
@@ -68,7 +71,7 @@ class WebAppTests(unittest.TestCase):
         self.assertEqual(len(app.metric), 4)
 
     def test_new_parameters_require_run(self):
-        app = AppTest.from_file('streamlit_app.py', default_timeout=40).run()
+        app = AppTest.from_file(APP, default_timeout=40).run()
         self.assertFalse(app.exception)
         self.assertEqual(len(app.metric), 4)
         app.slider(key='target_k').set_value(6).run()

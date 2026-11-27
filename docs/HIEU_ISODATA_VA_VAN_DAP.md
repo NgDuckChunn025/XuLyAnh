@@ -1,6 +1,6 @@
 # Hiểu ISODATA từ công thức đến code
 
-Tài liệu học cho trưởng nhóm. Các công thức dưới đây mô tả **biến thể đang cài đặt trong dự án**; không khẳng định mọi thư viện ISODATA có cùng lịch tách/gộp hoặc điều kiện dừng. Ví dụ số được kiểm tra bằng `demo_formulas.py`.
+Tài liệu học cho trưởng nhóm. Các công thức dưới đây mô tả **biến thể đang cài đặt trong dự án**; không khẳng định mọi thư viện ISODATA có cùng lịch tách/gộp hoặc điều kiện dừng. Ví dụ số được kiểm tra bằng `scripts/demo_formulas.py`.
 
 ## 1. Câu chuyện xuyên suốt
 
@@ -178,7 +178,7 @@ Dữ liệu một chiều X={0,2,8,10}, ban đầu một cụm:
 Chạy để kiểm tra với chính các hàm trong dự án:
 
 ```powershell
-.\venv\Scripts\python.exe demo_formulas.py
+.\venv\Scripts\python.exe -m scripts.demo_formulas
 ```
 
 Đây là chuỗi gọi từng khối để học. Không trình bày nó như log của một lần chạy `isodata()` đầy đủ. Ví dụ cũng cho thấy ngưỡng tách/gộp không phù hợp có thể khuyến khích các thao tác ngược nhau.

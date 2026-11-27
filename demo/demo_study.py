@@ -7,9 +7,9 @@ import zipfile
 import numpy as np
 from sklearn.metrics import adjusted_rand_score
 
-from demo_backend import segment_image, png_bytes
-from kmeans import kmeans
-from utils import image_to_features, features_to_image
+from demo.demo_backend import segment_image, png_bytes
+from core.kmeans import kmeans
+from core.utils import image_to_features, features_to_image
 
 STUDIES = {
     'K định hướng (giữ số tâm ban đầu)': ('K', [3, 5, 7, 9]),

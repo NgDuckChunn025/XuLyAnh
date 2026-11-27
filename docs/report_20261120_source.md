@@ -55,7 +55,7 @@ Gán nhãn và cập nhật trung bình là hai bước tối ưu luân phiên k
 
 **Luồng một vòng:** gán điểm → loại cụm nhỏ và gán lại → cập nhật tâm → tính thống kê → xét tách hoặc gộp → kiểm tra dừng. Khi dừng, code gán nhãn cuối và tính lại `final_sse` đúng với nhãn trả về.
 
-**Liên kết code:** ảnh và đặc trưng ở `utils.py`; vòng lặp và thao tác ở `isodata.py`; xử lý upload và hiển thị màu ở `demo_backend.py`; điều khiển giao diện ở `streamlit_app.py`.
+**Liên kết code:** ảnh và đặc trưng ở `core/utils.py`; vòng lặp và thao tác ở `core/isodata.py`; xử lý upload và hiển thị màu ở `demo/demo_backend.py`; điều khiển giao diện ở `streamlit_app.py`.
 
 <!-- pagebreak -->
 ## 2 Vì sao cần ba loại thống kê khác nhau
@@ -96,7 +96,7 @@ Loại cụm ít hơn θN điểm; điểm của cụm được gán lại, khô
 6. Gán lại: {0,2} và {8,10}. Trung bình mới là 1 và 9. SSE mới=4.
 7. Minh họa riêng bước gộp: nếu θc=9, khoảng cách tâm 8<9 nên có thể gộp về tâm 5; SSE trở lại 68.
 
-Chạy `python demo_formulas.py` bằng venv để đối chiếu. Đây là chuỗi gọi từng khối nhằm giải thích công thức, không phải log của vòng lặp ISODATA hoàn chỉnh.
+Chạy `python -m scripts.demo_formulas` bằng venv để đối chiếu. Đây là chuỗi gọi từng khối nhằm giải thích công thức, không phải log của vòng lặp ISODATA hoàn chỉnh.
 
 **Vì sao SSE tăng khi gộp?** Với hai nhóm cố định và các tâm là trung bình, phần tăng là `nₐnᵦ/(nₐ+nᵦ) × ||μₐ−μᵦ||²`. Ví dụ trên tăng 64. Công thức này giúp giải thích, nhưng code không dùng nó để quyết định gộp.
 
@@ -394,4 +394,4 @@ Nếu thầy ngắt lời, trả lời câu hỏi đang hỏi trước, rồi qu
 
 [2] scikit-image data: https://scikit-image.org/docs/stable/api/skimage.data.html
 
-[3] Mã nguồn của dự án: isodata.py, kmeans.py, demo_backend.py, demo_study.py; bằng chứng: results/report_20261120/evidence.json. Nguồn và số liệu được kiểm tra ngày 19/11/2026; công thức mô tả biến thể cài đặt hiện tại.
+[3] Mã nguồn của dự án: core/isodata.py, core/kmeans.py, demo/demo_backend.py, demo/demo_study.py; bằng chứng: results/report_20261120/evidence.json. Nguồn và số liệu được kiểm tra ngày 19/11/2026; công thức mô tả biến thể cài đặt hiện tại.

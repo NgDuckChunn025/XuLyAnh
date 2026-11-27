@@ -9,7 +9,7 @@ Mốc chuẩn bị: thứ Bảy 14/11 và Chủ nhật 15/11/2026, hướng tớ
 | Người | Trách nhiệm chính | Sản phẩm trước báo cáo | Tiêu chí hoàn thành |
 |---|---|---|---|
 | Bạn — trưởng nhóm, báo cáo chính | Nắm toàn bộ luồng thuật toán; kiểm tra kết quả; tổng hợp nội dung; demo và vấn đáp | Dàn nói 6–8 phút; ví dụ tính tay; bản slide cuối; danh sách hạn chế | Tự giải thích được công thức → code → kết quả; demo không cần người khác thao tác hộ |
-| TV2 — thuật toán và kiểm thử | Đọc sâu các hàm trong `isodata.py`, đối chiếu tài liệu, xác nhận các điều kiện tách/gộp và dừng | Bảng công thức–hàm; log chạy test; một trang giải thích AND/OR khi tách; ghi rõ biến thể so với tài liệu | Chạy được test; tự tính ví dụ {0,2,8,10}; trả lời được vì sao gộp dùng trọng số |
+| TV2 — thuật toán và kiểm thử | Đọc sâu các hàm trong `core/isodata.py`, đối chiếu tài liệu, xác nhận các điều kiện tách/gộp và dừng | Bảng công thức–hàm; log chạy test; một trang giải thích AND/OR khi tách; ghi rõ biến thể so với tài liệu | Chạy được test; tự tính ví dụ {0,2,8,10}; trả lời được vì sao gộp dùng trọng số |
 | TV3 — thực nghiệm và minh họa | Kiểm tra nguồn ảnh; đọc cấu hình/seed; tổ chức hình và bảng; chuẩn bị phần slide thực nghiệm | Bảng nguồn 5 ảnh; 2–3 hình minh họa; bảng tham số; 3 nhận xét có số liệu và 2 hạn chế | Mỗi nhận xét truy được về file kết quả; phân biệt hội tụ/hết vòng, không gọi Silhouette là accuracy |
 
 Bạn không cần làm thay hai bạn còn lại. Mỗi bạn phụ trách phải dạy lại phần mình trong 10 phút cho bạn; bạn hỏi cho đến khi có thể diễn đạt lại bằng lời của mình.
@@ -19,7 +19,7 @@ Bạn không cần làm thay hai bạn còn lại. Mỗi bạn phụ trách ph�
 ### Bạn — trưởng nhóm
 
 1. Đọc [Hiểu ISODATA](HIEU_ISODATA_VA_VAN_DAP.md) theo thứ tự mục 1 → 8 → 5 → 6 → 9 → 11. Hiểu ví dụ số trước khi học mọi điều kiện.
-2. Chạy `demo_formulas.py`; lấy giấy tự tính tâm, D, sigma, SSE và hai tâm tách. Đóng tài liệu rồi giải thích lại.
+2. Chạy `scripts/demo_formulas.py`; lấy giấy tự tính tâm, D, sigma, SSE và hai tâm tách. Đóng tài liệu rồi giải thích lại.
 3. Đọc một hàng cấu hình cơ sở trong kết quả mới, chỉ ra K=5 khác init_k=10 và K cuối=7/8 ở đâu.
 4. Tổng hợp slide từ [hướng dẫn báo cáo](BAO_CAO_TIEN_DO.md). Thêm một slide độ nhạy, hoặc thay bảng dài bằng 3 hàng tiêu biểu để giữ thời lượng.
 5. Duyệt số liệu/nguồn trước khi đưa vào slide. Chốt nội dung, tránh sửa thuật toán sát giờ báo cáo nếu chưa kiểm tra lại.
@@ -29,9 +29,9 @@ Bạn không cần làm thay hai bạn còn lại. Mỗi bạn phụ trách ph�
 Các lệnh cần chạy từ thư mục gốc:
 
 ```powershell
-.\venv\Scripts\python.exe -m unittest test_isodata -v
-.\venv\Scripts\python.exe test_2d.py
-.\venv\Scripts\python.exe demo_formulas.py
+.\venv\Scripts\python.exe -m unittest tests.test_isodata -v
+.\venv\Scripts\python.exe -m tests.test_2d
+.\venv\Scripts\python.exe -m scripts.demo_formulas
 ```
 
 Đọc `assign`, `update_centers`, `cluster_stats`, `split_clusters`, `merge_clusters`, `isodata`. Bàn giao log dạng text kèm câu giải thích mỗi test kiểm tra điều gì. Đánh dấu “chưa rõ” nếu có điểm chưa hiểu thay vì khẳng định đã kiểm chứng.
@@ -46,7 +46,7 @@ Các lệnh cần chạy từ thư mục gốc:
 4. Nếu còn thời gian, chạy thêm cùng khảo sát trên logo để xem nhận xét có còn đúng. Đây là việc tùy chọn, chỉ đưa vào báo cáo khi đọc xong kết quả:
 
 ```powershell
-.\venv\Scripts\python.exe run_sensitivity.py --image images/logo.jpg --space lab --seeds 0 1 2
+.\venv\Scripts\python.exe -m scripts.run_sensitivity --image images/logo.jpg --space lab --seeds 0 1 2
 ```
 
 Mỗi lần sinh thư mục kết quả mới. Bàn giao chính xác đường dẫn và cấu hình, không trộn số liệu của hai lần chạy. Đừng nói “đã khảo sát 5 ảnh nhiều seed” khi hiện mới có một ảnh trong khảo sát nhiều seed.

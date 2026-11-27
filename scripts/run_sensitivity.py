@@ -1,7 +1,7 @@
 """Khảo sát từng tham số trên một ảnh, 3 seed; xuất JSON, Markdown và PNG.
 
-python run_sensitivity.py
-python run_sensitivity.py --image images/logo.jpg --space rgb --seeds 0 1 2 3 4
+python -m scripts.run_sensitivity
+python -m scripts.run_sensitivity --image images/logo.jpg --space rgb --seeds 0 1 2 3 4
 """
 import argparse
 import hashlib
@@ -16,8 +16,8 @@ import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from isodata import isodata
-from utils import load_image, image_to_features
+from core.isodata import isodata
+from core.utils import load_image, image_to_features
 
 
 def main():

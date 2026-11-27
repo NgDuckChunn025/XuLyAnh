@@ -1,8 +1,8 @@
 import unittest
 import numpy as np
-from demo_display import crisp_pixels, predict_fixed_centers
-from isodata import assign
-from utils import image_to_features, features_to_image
+from demo.demo_display import crisp_pixels, predict_fixed_centers
+from core.isodata import assign
+from core.utils import image_to_features, features_to_image
 
 
 class DisplayTests(unittest.TestCase):

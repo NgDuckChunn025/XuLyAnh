@@ -2,9 +2,9 @@
 import numpy as np
 from PIL import Image, ImageFilter
 import streamlit as st
-from isodata import assign
-from utils import image_to_features, features_to_image
-from demo_backend import decode_image, png_bytes
+from core.isodata import assign
+from core.utils import image_to_features, features_to_image
+from demo.demo_backend import decode_image, png_bytes
 
 
 def crisp_pixels(rgb, factor=4):

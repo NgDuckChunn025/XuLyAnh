@@ -7,7 +7,7 @@ Gồm 4 phép thử:
   Test 3: Khởi tạo THIẾU tâm (2 tâm, thực tế 4 cụm) -> cơ chế TÁCH phải tăng số cụm lên 4.
   Test 4: Cụm nhỏ/nhiễu -> cơ chế LOẠI phải bỏ các cụm ít mẫu.
 
-Chạy:  python test_2d.py        (hình lưu vào results/test2d/)
+Chạy:  python -m tests.test_2d        (hình lưu vào results/test2d/)
 """
 import os
 import numpy as np
@@ -15,8 +15,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from isodata import isodata
-from kmeans import kmeans
+from core.isodata import isodata
+from core.kmeans import kmeans
 
 OUT = "results/test2d"
 os.makedirs(OUT, exist_ok=True)

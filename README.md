@@ -14,7 +14,7 @@ BTL môn Xử lý ảnh và Thị giác máy tính. Cài đặt NumPy, phân c�
 
 Chọn **Mô phỏng từng bước** để khởi tạo và bấm tiến/lùi từng thao tác thật. Chọn **Histogram & tập ảnh** để xem phân bố kênh màu, vùng pixel của cụm, hoặc chạy hai thuật toán trên cùng bộ ảnh và xuất CSV. Hướng dẫn cụ thể ở [DEMO_WEB.md](docs/DEMO_WEB.md).
 
-Giao diện có giải thích từng tham số, từ điển chỉ số và kết luận theo ba tiêu chí riêng: SSE/pixel, MAE RGB so ảnh gốc, thời gian. Xem [5 cặp thực nghiệm ISODATA–K-means](results/comparison_20261121/RESULTS.md); tái tạo bằng `venv/Scripts/python.exe build_comparison_evidence.py`. Một seed chưa đủ kết luận độ ổn định hoặc ưu thế tổng quát.
+Giao diện có giải thích từng tham số, từ điển chỉ số và kết luận theo ba tiêu chí riêng: SSE/pixel, MAE RGB so ảnh gốc, thời gian. Xem [5 cặp thực nghiệm ISODATA–K-means](results/comparison_20261121/RESULTS.md); tái tạo bằng `venv/Scripts/python.exe -m scripts.build_comparison_evidence`. Một seed chưa đủ kết luận độ ổn định hoặc ưu thế tổng quát.
 
 ```powershell
 .\venv\Scripts\python.exe -m streamlit run streamlit_app.py --server.address=127.0.0.1 --server.port=8501
@@ -29,23 +29,44 @@ Mở **http://127.0.0.1:8501** để tải ảnh, chỉnh tham số, xem ảnh t
 Chạy từ thư mục gốc dự án. Môi trường `venv` hiện có đủ thư viện; Python toàn hệ thống có thể thiếu scikit-learn.
 
 ```powershell
-.\venv\Scripts\python.exe -m unittest test_isodata -v
-.\venv\Scripts\python.exe test_2d.py
-.\venv\Scripts\python.exe run_isodata.py images/phongcanh.jpg --space lab -k 5 --init-k 10 -I 50 --verbose
-.\venv\Scripts\python.exe run_batch_isodata.py
+.\venv\Scripts\python.exe -m unittest tests.test_isodata -v
+.\venv\Scripts\python.exe -m tests.test_2d
+.\venv\Scripts\python.exe -m scripts.run_isodata images/phongcanh.jpg --space lab -k 5 --init-k 10 -I 50 --verbose
+.\venv\Scripts\python.exe -m scripts.run_batch_isodata
 ```
 
 Trên máy mới: tạo môi trường bằng `python -m venv venv`, rồi cài bằng `.\venv\Scripts\python.exe -m pip install -r requirements.txt`.
 
 ## Thành phần
 
-- `isodata.py`: thuật toán, các cơ chế loại/tách/gộp và lịch sử vòng lặp.
-- `kmeans.py`: baseline tự viết.
-- `utils.py`: đọc, chuyển đặc trưng và dựng lại ảnh.
-- `run_isodata.py`: demo một ảnh, hiển thị thêm K-means cùng số cụm cuối.
-- `run_batch_isodata.py`: thực nghiệm RGB/Lab trên toàn bộ ảnh, lưu CSV, PNG, lịch sử JSON và cấu hình môi trường vào thư mục con mới.
-- `test_isodata.py`: kiểm thử hồi quy SSE, dữ liệu/tham số lỗi, ảnh đồng màu và trạng thái hội tụ.
-- `test_2d.py`: bốn tình huống trực quan; trả mã lỗi nếu kiểm tra thất bại.
+```text
+BTL_ISODATA/
+├── core/               # ISODATA, K-means, xử lý đặc trưng ảnh
+├── demo/               # Giao diện, mô phỏng, histogram, so sánh
+├── scripts/            # CLI, thực nghiệm, tạo ảnh và báo cáo
+├── tests/              # Kiểm thử thuật toán và web
+├── docs/               # Hướng dẫn, công thức, báo cáo
+├── images/             # Ảnh đầu vào và nguồn ảnh
+├── results/            # Kết quả thực nghiệm dùng cho báo cáo
+├── output/             # Báo cáo PDF đã xuất
+├── .streamlit/         # Cấu hình giao diện
+├── streamlit_app.py    # Điểm khởi chạy web (giữ nguyên)
+├── run_web.ps1         # Mở demo trên Windows
+├── requirements.txt
+└── README.md
+```
+
+Chạy lệnh từ thư mục gốc. Các script đã chuyển sang dạng module: ví dụ `python -m scripts.run_isodata images/phongcanh.jpg`; không chạy trực tiếp `python scripts/run_isodata.py`. Chạy toàn bộ kiểm thử bằng `python -m unittest discover -s tests -v`.
+
+`venv/`, `tmp/` và cache là dữ liệu cục bộ, được bỏ qua bởi `.gitignore`. Ảnh mẫu, kết quả minh chứng và báo cáo vẫn được giữ để người xem GitHub có thể đối chiếu. Các file cache `.pyc` từng được theo dõi đã được loại khỏi cây nguồn; dùng `git add -A` để ghi nhận cả việc di chuyển và loại file cache khi chuẩn bị commit.
+
+- `core/isodata.py`: thuật toán, các cơ chế loại/tách/gộp và lịch sử vòng lặp.
+- `core/kmeans.py`: baseline tự viết.
+- `core/utils.py`: đọc, chuyển đặc trưng và dựng lại ảnh.
+- `scripts/run_isodata.py`: demo một ảnh, hiển thị thêm K-means cùng số cụm cuối.
+- `scripts/run_batch_isodata.py`: thực nghiệm RGB/Lab trên toàn bộ ảnh, lưu CSV, PNG, lịch sử JSON và cấu hình môi trường vào thư mục con mới.
+- `tests/test_isodata.py`: kiểm thử hồi quy SSE, dữ liệu/tham số lỗi, ảnh đồng màu và trạng thái hội tụ.
+- `tests/test_2d.py`: bốn tình huống trực quan; trả mã lỗi nếu kiểm tra thất bại.
 - [Hướng dẫn báo cáo tiến độ](docs/BAO_CAO_TIEN_DO.md).
 - [Hiểu công thức, ánh xạ code và luyện vấn đáp](docs/HIEU_ISODATA_VA_VAN_DAP.md).
 - [Phân công nhóm 3 người và lịch chuẩn bị](docs/PHAN_CONG_NHOM_3_NGUOI.md).
@@ -53,11 +74,11 @@ Trên máy mới: tạo môi trường bằng `python -m venv venv`, rồi cài 
 ## Bổ sung để giải thích và khảo sát thuật toán
 
 ```powershell
-.\venv\Scripts\python.exe demo_formulas.py
-.\venv\Scripts\python.exe run_sensitivity.py
+.\venv\Scripts\python.exe -m scripts.demo_formulas
+.\venv\Scripts\python.exe -m scripts.run_sensitivity
 ```
 
-`demo_formulas.py` kiểm chứng ví dụ bốn điểm bằng chính các hàm tách/gộp; có kiểm tra liên hệ SSE–phương sai và mức tăng SSE khi gộp. `run_sensitivity.py` mặc định chạy ảnh phong cảnh Lab với 7 cấu hình × 3 seed, thay từng tham số so với cấu hình cơ sở; xuất JSON, bảng Markdown và biểu đồ vào thư mục con mới trong `results/sensitivity/`.
+`scripts/demo_formulas.py` kiểm chứng ví dụ bốn điểm bằng chính các hàm tách/gộp; có kiểm tra liên hệ SSE–phương sai và mức tăng SSE khi gộp. `scripts/run_sensitivity.py` mặc định chạy ảnh phong cảnh Lab với 7 cấu hình × 3 seed, thay từng tham số so với cấu hình cơ sở; xuất JSON, bảng Markdown và biểu đồ vào thư mục con mới trong `results/sensitivity/`.
 
 Xem [kết quả khảo sát ngày 14/11](results/sensitivity/20261114_002842_746678/RESULTS.md). Khảo sát này chỉ bao phủ một ảnh, chưa phải tối ưu tham số hoặc kết luận tổng quát trên cả bộ dữ liệu.
 

@@ -1,7 +1,7 @@
-"""Ví dụ tính tay có kiểm chứng bằng các hàm thật: python demo_formulas.py."""
+"""Ví dụ tính tay có kiểm chứng bằng các hàm thật: python -m scripts.demo_formulas."""
 import numpy as np
 import sys
-from isodata import assign, update_centers, cluster_stats, split_clusters, merge_clusters
+from core.isodata import assign, update_centers, cluster_stats, split_clusters, merge_clusters
 
 
 def main():

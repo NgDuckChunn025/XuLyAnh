@@ -1,6 +1,6 @@
 """Thực nghiệm tiến độ: 5 ảnh x RGB/Lab, một seed, cùng ngân sách khởi tạo.
 
-python run_batch_isodata.py --out results/progress
+python -m scripts.run_batch_isodata --out results/progress
 Mỗi lần chạy lưu thư mục con riêng để tránh ghi đè thực nghiệm trước.
 """
 import argparse
@@ -18,9 +18,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import sklearn
 from sklearn.metrics import silhouette_score
-from isodata import isodata
-from kmeans import kmeans
-from utils import load_image, image_to_features, features_to_image
+from core.isodata import isodata
+from core.kmeans import kmeans
+from core.utils import load_image, image_to_features, features_to_image
 
 
 def silhouette(X, labels, seed):

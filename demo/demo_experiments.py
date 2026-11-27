@@ -4,9 +4,9 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 from sklearn.metrics import adjusted_rand_score
-from demo_backend import segment_image, png_bytes
-from kmeans import kmeans
-from utils import image_to_features, features_to_image
+from demo.demo_backend import segment_image, png_bytes
+from core.kmeans import kmeans
+from core.utils import image_to_features, features_to_image
 
 
 CASES = ['Bốn vùng màu', 'Bốn vùng có nhiễu', 'Vùng nhỏ', 'Chuyển màu liên tục']

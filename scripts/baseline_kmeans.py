@@ -2,9 +2,9 @@
 baseline_kmeans.py - Pipeline cơ bản: đọc ảnh -> K-means -> dựng lại ảnh -> so sánh.
 
 Chạy:
-    python baseline_kmeans.py                         # dùng ảnh giả
-    python baseline_kmeans.py images/anh1.jpg -k 5    # dùng ảnh thật
-    python baseline_kmeans.py images/anh1.jpg -k 5 --space lab --xy
+    python -m scripts.baseline_kmeans                         # dùng ảnh giả
+    python -m scripts.baseline_kmeans images/anh1.jpg -k 5    # dùng ảnh thật
+    python -m scripts.baseline_kmeans images/anh1.jpg -k 5 --space lab --xy
 """
 import argparse
 import os
@@ -15,8 +15,8 @@ matplotlib.use("Agg")  # lưu file, không bật cửa sổ; đổi thành "TkAg
 import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
 
-from kmeans import kmeans
-from utils import (load_image, save_image, make_synthetic_image,
+from core.kmeans import kmeans
+from core.utils import (load_image, save_image, make_synthetic_image,
                    image_to_features, features_to_image)
 
 

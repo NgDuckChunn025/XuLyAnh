@@ -2,8 +2,8 @@
 from pathlib import Path
 import pandas as pd
 from sklearn.metrics import adjusted_rand_score
-from demo_experiments import CASES,make_case,run_trial,summarize
-from demo_backend import png_bytes
+from demo.demo_experiments import CASES,make_case,run_trial,summarize
+from demo.demo_backend import png_bytes
 
 
 def main():

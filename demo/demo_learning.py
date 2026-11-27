@@ -3,14 +3,14 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 from typing import Any
-from isodata import isodata_steps
-from utils import image_to_features, features_to_image
-from demo_backend import segment_image, decode_image
-from demo_explanations import comparison_guide, metric_guide
-from demo_display import display_image
-from demo_evaluation import evaluation_rows, recommendation
-from demo_trace import annotate, render_trace
-from demo_experiments import render_experiments
+from core.isodata import isodata_steps
+from core.utils import image_to_features, features_to_image
+from demo.demo_backend import segment_image, decode_image
+from demo.demo_explanations import comparison_guide, metric_guide
+from demo.demo_display import display_image
+from demo.demo_evaluation import evaluation_rows, recommendation
+from demo.demo_trace import annotate, render_trace
+from demo.demo_experiments import render_experiments
 
 
 def histogram_table(values, labels=None, cluster=None):

@@ -111,7 +111,7 @@ Lời kết: “Phần cài đặt và kiểm chứng ban đầu đã hoàn thà
 Mở terminal ở thư mục gốc dự án:
 
 ```powershell
-.\venv\Scripts\python.exe run_isodata.py images/phongcanh.jpg --space lab -k 5 --init-k 10 -I 50 --verbose
+.\venv\Scripts\python.exe -m scripts.run_isodata images/phongcanh.jpg --space lab -k 5 --init-k 10 -I 50 --verbose
 ```
 
 Giải thích log số cụm/thao tác, trạng thái hội tụ, SSE của K-means cùng K. Script lưu PNG, không tự mở cửa sổ. Mở trước ảnh so sánh đã lưu để chuyển sang ngay sau log. Có thể dùng hình batch đã liên kết ở trên; cấu hình này giống nhau.

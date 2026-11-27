@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
-from demo_study import study_image, difference_metrics, study_archive
-from demo_backend import boundary_overlay
+from demo.demo_study import study_image, difference_metrics, study_archive
+from demo.demo_backend import boundary_overlay
 from io import BytesIO
 import zipfile
 import json
