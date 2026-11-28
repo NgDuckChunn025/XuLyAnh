@@ -74,11 +74,23 @@ def kmeans(X, k, max_iter=100, tol=1e-4, init="kmeans++", n_init=5, seed=0):
 
     Trả về: labels (N,), centers (K,d), history (dict: sse theo vòng), n_iter.
     """
+    X = np.asarray(X, dtype=np.float64)
+    if X.ndim != 2 or 0 in X.shape or not np.isfinite(X).all():
+        raise ValueError('X phải là ma trận 2D không rỗng, chỉ chứa số hữu hạn')
+    for name, value in (('k', k), ('max_iter', max_iter), ('n_init', n_init)):
+        if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer)) or value < 1:
+            raise ValueError(f'{name} phải là số nguyên >= 1')
+    if k > len(X):
+        raise ValueError('k không được lớn hơn số mẫu')
+    if not np.isfinite(tol) or tol < 0:
+        raise ValueError('tol phải hữu hạn và >= 0')
+    if init not in ('random', 'kmeans++'):
+        raise ValueError('init phải là random hoặc kmeans++')
     rng = np.random.default_rng(seed)
-    best = None
-    for _ in range(n_init):
+    best = _kmeans_once(X, k, max_iter, tol, init, rng)
+    for _ in range(1, n_init):
         res = _kmeans_once(X, k, max_iter, tol, init, rng)
-        if best is None or res[2][-1] < best[2][-1]:
+        if res[2][-1] < best[2][-1]:
             best = res
     labels, centers, sse_hist, it = best
     return labels, centers, {"sse": sse_hist}, it

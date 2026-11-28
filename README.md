@@ -2,6 +2,33 @@
 
 BTL môn Xử lý ảnh và Thị giác máy tính. Cài đặt NumPy, phân cụm pixel bằng màu RGB/Lab/gray và tùy chọn tọa độ XY; so sánh với K-means.
 
+## Cài đặt và kiểm tra nhanh
+
+Khuyến nghị Python 3.13, chạy từ thư mục gốc dự án:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements-tested.txt
+.\venv\Scripts\python.exe -m unittest discover -s tests -v
+.\run_web.ps1
+```
+
+`requirements-tested.txt` giữ phiên bản các thư viện trực tiếp đã kiểm tra ngày 28/11/2026, không phải khóa toàn bộ thư viện phụ thuộc. `requirements.txt` cho cài đặt linh hoạt hơn. Muốn tạo PDF: cài thêm `requirements-report.txt`; script PDF hiện cần phông Arial trên Windows. Không cần thư viện PDF để mở web.
+
+Một lệnh chung cho tất cả công cụ (hỗ trợ tiếng Việt trong terminal):
+
+```powershell
+.\venv\Scripts\python.exe -m scripts
+.\venv\Scripts\python.exe -m scripts run_isodata --help
+.\venv\Scripts\python.exe -m scripts demo_formulas
+.\venv\Scripts\python.exe -m scripts run_isodata images/phongcanh.jpg --space lab
+.\venv\Scripts\python.exe -m scripts build_demo_evidence
+```
+
+Lệnh đầu liệt kê công cụ; các đối số sau tên công cụ được chuyển tới script tương ứng. Đường dẫn tương đối tính từ gốc dự án. Các lệnh tạo bằng chứng/PDF vẫn ghi đè đầu ra cùng tên. Cách chạy `python -m scripts.ten_script` trước đây vẫn dùng được.
+
+GitHub Actions tại `.github/workflows/tests.yml` được cấu hình để chạy kiểm thử và ví dụ công thức trên Windows/Linux khi push hoặc tạo pull request, dùng Python 3.13. Trạng thái chạy thực tế xem trong tab **Actions** sau khi đưa thay đổi lên GitHub; kiểm tra cục bộ không thay thế kết quả CI.
+
 ## Demo web — ISODATA Studio
 
 **24/11 — theo dõi và kiểm chứng:** mô phỏng có ID tâm xuyên suốt, quan hệ tách/gộp, vùng pixel của nhánh đang chọn và biểu đồ số tâm/SSE theo bước. Phần thí nghiệm hỗ trợ 3/5/10 seed, hai chế độ so sánh số tâm, bốn ảnh kiểm chứng, ARI nhãn chuẩn và xuất CSV. Đã tạo [80 dòng thử nghiệm](results/upgrade_20261124/trials.csv) và [bảng tổng hợp](results/upgrade_20261124/summary.csv). Xem [hướng dẫn và kịch bản báo cáo](docs/DEMO_WEB.md).
