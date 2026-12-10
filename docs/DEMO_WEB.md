@@ -1,5 +1,24 @@
 # ISODATA Studio — hướng dẫn demo web
 
+## Đọc mô phỏng trước–sau (29/11)
+
+Ảnh tô sáng nhánh chỉ phục vụ phân tích sâu, không cần bật khi trình bày luồng chính. Mở **Lịch sử bước và phân tích nhánh cụm**, bật **Phân tích sâu: tô sáng nhánh cụm** nếu cần tìm vị trí pixel của một nhánh. Ảnh này giữ màu gốc trong nhánh, giảm sáng phần còn lại còn 15%; không phải ảnh khởi tạo hay ảnh phân cụm đầy đủ.
+
+| Bước | Quan sát gì? | Vì sao ảnh có thể chưa đổi? |
+|---|---|---|
+| Khởi tạo | Các ô màu tâm được chọn từ dữ liệu | Chưa gán pixel nên chưa có ảnh phân cụm |
+| Gán cụm | Ảnh trước–sau, vùng đổi màu; tâm giữ nguyên | Pixel có thể vẫn gần tâm cũ nhất |
+| Loại cụm nhỏ | Số tâm giảm, bảng đối chiếu, ảnh sau gán lại | Nếu không có cụm nhỏ thì không đổi |
+| Cập nhật tâm | Màu tâm và ảnh đổi; nhãn giữ nguyên | Khi tâm đã gần ổn định, thay đổi rất nhỏ hoặc bị làm tròn khi hiển thị |
+| Tách/gộp | Bảng màu tâm trước–sau và điều kiện xét | Chưa gán lại; bấm Tiến để thấy tác động trên ảnh |
+| Kết quả cuối | Ảnh gán cuối và thông báo hội tụ/hết vòng | Trạng thái ổn định có thể giống bước trước |
+
+**Pixel đổi màu hiển thị** so sánh RGB của hai ảnh kết quả, không so trực tiếp số nhãn. Đổi số thứ tự cụm không làm tăng chỉ số nếu ảnh vẫn giống. Ngược lại, cập nhật tâm có thể làm đổi màu mà không đổi nhãn. Bật **Đánh dấu vị trí đổi màu** để xem các vị trí đó bằng màu hồng.
+
+Sau bước tách/gộp không có nhãn, ảnh “Trước” ở lần gán kế tiếp là trạng thái có nhãn gần nhất trước đó; giao diện ghi rõ mốc này. Ở lần gán đầu, ảnh bên trái là ảnh đầu vào, chưa tính tỷ lệ thay đổi giữa hai kết quả. Không giả lập thêm một bước gán chỉ để làm ảnh chuyển động.
+
+Demo nhanh: mở bài mẫu tách → Khởi tạo (xem màu tâm) → Gán (xem ảnh đầu tiên) → Loại nhỏ → Cập nhật (xem màu thay đổi) → Xét tách (xem hai tâm mới) → Gán (xem vùng được chia lại). Nếu không xảy ra tách/gộp, dùng bảng điều kiện để giải thích, không coi ảnh giữ nguyên là lỗi.
+
 ## Nâng cấp ngày 24/11/2026: demo có bằng chứng
 
 ### Theo dõi quá trình

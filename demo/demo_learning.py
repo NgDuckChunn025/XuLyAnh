@@ -10,6 +10,7 @@ from demo.demo_explanations import comparison_guide, metric_guide
 from demo.demo_display import display_image
 from demo.demo_evaluation import evaluation_rows, recommendation
 from demo.demo_trace import annotate, render_trace
+from demo.demo_step_view import render_step_view
 from demo.demo_experiments import render_experiments
 
 
@@ -131,7 +132,6 @@ def render_simulation(rgb, params, signature, source_preview=None):
     current = frames[index]
     for step, frame in enumerate(frames):
         annotate(frame, frames[step-1] if step else None, X, params['theta_N'], step)
-    render_trace(frames, index, rgb)
     st.markdown(f"### {current['stage']} · vòng {current['iteration']}")
     columns = {'rgb':['R','G','B'], 'lab':['L (8-bit)','a (8-bit)','b (8-bit)'], 'gray':['Mức xám']}[params['space']]
     if params['use_xy']:
@@ -149,6 +149,7 @@ def render_simulation(rgb, params, signature, source_preview=None):
         'Xét gộp cụm':'Tâm mới là trung bình có trọng số số pixel. Code giữ các tâm không gộp trước, đưa tâm gộp xuống cuối nên thứ tự hàng thay đổi.',
         'Kết quả cuối':'Gán nhãn cuối theo các tâm đã học; không khởi tạo ngẫu nhiên lại.'}
     st.write(explanations.get(current['stage'],'Vòng cuối không xét tách/gộp.'))
+    render_step_view(frames, index, rgb, params['space'])
     if index and current['stage']=='Cập nhật tâm':
         delta = current['centers']-frames[index-1]['centers']
         with st.expander('Tâm đổi bao nhiêu so với bước trước?'):
@@ -187,22 +188,9 @@ def render_simulation(rgb, params, signature, source_preview=None):
             st.caption('Chọn cặp tâm gần nhất có khoảng cách < θc, tối đa L cặp không trùng cụm. Bảng chỉ liệt kê cặp được gộp; bảng rỗng nghĩa không gộp cặp nào.')
         st.info('Đã xét tách/gộp. Bấm Tiến một bước để gán pixel theo các tâm hiện tại; ảnh mới sẽ xuất hiện ở bước có nhãn.')
     labels = current['labels']
-    last_labelled = next((f for f in reversed(frames[:index]) if f['labels'] is not None), None)
-    left, right = st.columns(2)
-    with left:
+    with st.expander('Xem ảnh nguồn rõ nét'):
         source = rgb if source_preview is None else source_preview
-        st.image(source, caption=f'Ảnh nguồn · bản xem {source.shape[1]} × {source.shape[0]}', width='stretch', output_format='PNG', alt='Ảnh nguồn đọc riêng, không lấy từ ảnh mô phỏng thu nhỏ')
-    with right:
-        if labels is not None:
-            st.image(features_to_image(labels, current['centers'], rgb.shape[:2], params['space']),
-                     caption=f"{current['stage']} · {rgb.shape[1]} × {rgb.shape[0]}", width='content', output_format='PNG', alt='Kết quả đúng bước hiện tại, không kéo giãn vượt kích thước pixel')
-            st.caption('Kết quả hiển thị đúng độ phân giải, không kéo ảnh nhỏ đầy khung. Muốn thêm chi tiết thực, tăng cạnh xử lý lên 800 rồi khởi tạo lại; màu vẫn được giản lược theo cụm.')
-        else:
-            st.write('Chưa có ảnh phân cụm mới ở bước này. Xem bảng tâm phía trên.')
-    if last_labelled is not None:
-        with st.expander('Ảnh của bước có nhãn trước đó'):
-            st.image(features_to_image(last_labelled['labels'],last_labelled['centers'],rgb.shape[:2],params['space']),
-                     width='content',output_format='PNG',alt='Ảnh trước đó đúng độ phân giải tính toán')
+        st.image(source,width='content',output_format='PNG',alt='Ảnh nguồn trước phân cụm')
     if labels is not None:
         st.write(f"SSE trạng thái: {float(((X-current['centers'][labels])**2).sum()):,.2f}")
         with st.expander('Xem phép tính trên một pixel và một cụm'):
@@ -215,7 +203,9 @@ def render_simulation(rgb, params, signature, source_preview=None):
             chosen = int(labels[pixel])
             members = X[labels == chosen]
             st.write(f'Cụm {chosen}: n={len(members)}; tổng vector={members.sum(axis=0).round(3).tolist()}; trung bình={members.mean(axis=0).round(3).tolist()}.')
-        show_histograms(rgb, labels, params['space'], 'sim_hist')
+        with st.expander('Histogram của trạng thái hiện tại'):
+            show_histograms(rgb, labels, params['space'], 'sim_hist')
+    render_trace(frames, index, rgb)
     if current['stage']=='Kết quả cuối':
         st.success('Đã hội tụ') if current['converged'] else st.warning('Đã hết số vòng, chưa xác nhận hội tụ')
 
